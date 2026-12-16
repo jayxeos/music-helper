@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI ANALYTIC — Music Intelligence</title>
+<style>
+:root{--bg:#090e15;--panel:#111a25;--line:#253242;--text:#edf4f8;--muted:#91a0b2;--mint:#78e0b5;--mintdark:#183b31;--purple:#b6a1ff;--blue:#8dc5ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif}.app{display:flex;min-height:100vh}.side{width:248px;background:#0c131d;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column}.brand{display:flex;gap:12px;align-items:center;margin:0 6px 40px}.logo{height:40px;width:40px;border-radius:13px;background:linear-gradient(135deg,#9bf0ca,#369b78);color:#062016;display:grid;place-items:center;font-weight:900;font-size:22px}.brand b{letter-spacing:1px;font-size:14px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.label{font-size:10px;color:#65758a;letter-spacing:1.5px;padding:0 10px 12px}.nav{display:flex;gap:12px;align-items:center;padding:12px;border-radius:9px;color:#9eacbd;font-size:13px;margin:2px 0}.nav.active{background:#17382e;color:var(--mint)}.bottom{margin-top:auto;border-top:1px solid var(--line);padding:18px 8px 0;color:var(--muted);font-size:11px}.status{color:var(--mint)}main{flex:1;min-width:0}.top{height:70px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 4%}.crumb{font-size:12px;color:#b8c4d2}.actions{display:flex;gap:12px;align-items:center}.btnsmall{border:1px solid var(--line);background:#141e2a;color:#dce6ef;padding:8px 12px;border-radius:8px;cursor:pointer}.avatar{height:33px;width:33px;border-radius:50%;background:#263c50;display:grid;place-items:center;font-size:11px}.wrap{max-width:1450px;margin:auto;padding:30px 4%}.hero{border:1px solid #2b5143;border-radius:17px;padding:30px 34px;background:radial-gradient(circle at 85% 35%,#275343 0,transparent 32%),linear-gradient(110deg,#142820,#131d29);display:flex;justify-content:space-between;align-items:center}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--mint);font-weight:700}.hero h1{font-size:30px;margin:12px 0 8px}.hero p{color:#b2c3bd;font-size:13px;margin:0;max-width:620px;line-height:1.6}.orb{font-size:55px;color:#a4efcc;border:1px solid #4b806d;width:100px;height:100px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 50px #39785b55}.section{margin:28px 0 13px;font-size:17px}.modules{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px}.card{padding:17px;min-height:136px}.ico{width:34px;height:34px;border-radius:10px;background:#183d32;color:var(--mint);display:grid;place-items:center;font-size:20px}.ico.p{background:#302746;color:var(--purple)}.ico.o{background:#413020;color:#f4bd7a}.ico.b{background:#20374e;color:var(--blue)}.card h3{font-size:12px;letter-spacing:.8px;margin:12px 0 5px}.card p{font-size:10px;color:var(--muted);margin:0 0 9px}.tag{font-size:9px;color:var(--mint)}.tag.off{color:#8491a3}.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.panel{padding:19px}.panelhead{display:flex;justify-content:space-between;align-items:start;margin-bottom:17px}.panel h2{font-size:16px;margin:0 0 6px}.panelhead p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}.drop{border:1px dashed #40566b;border-radius:11px;min-height:135px;background:#0d1520;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;cursor:pointer;text-align:center;padding:14px}.drop input{display:none}.up{font-size:22px;color:var(--mint);background:#1a3a31;border-radius:9px;padding:4px 11px}.drop b{font-size:12px;overflow-wrap:anywhere}.drop small{color:var(--muted);font-size:10px}.primary{width:100%;border:0;background:var(--mint);color:#082117;padding:12px;border-radius:9px;margin-top:12px;font-weight:800;cursor:pointer}.primary:disabled{opacity:.45;cursor:not-allowed}.note{font-size:10px;color:#7f8da0;line-height:1.5;margin-top:10px}.result{display:none;background:#10251e;border:1px solid #2b5946;border-radius:10px;padding:13px;margin-top:12px;font-size:12px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.metrics small{display:block;color:#a2b6ae;font-size:9px;margin-bottom:5px}.metrics b{color:var(--mint);font-size:14px}.chat{height:205px;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:6px 0}.welcome{margin:auto;text-align:center;color:#a9b7c7;font-size:12px;line-height:1.8}.bubble{padding:10px 12px;border-radius:10px;max-width:88%;font-size:12px;line-height:1.55;white-space:pre-wrap}.user{align-self:flex-end;background:#1b4036}.bot{align-self:flex-start;background:#202b3a}.chatform{display:flex;gap:8px}.chatform input{flex:1;min-width:0;background:#0c141e;border:1px solid var(--line);border-radius:8px;padding:11px;color:white}.chatform button{border:0;border-radius:8px;background:var(--mint);width:40px;font-size:18px;cursor:pointer}.history{margin-top:14px}.empty{text-align:center;color:var(--muted);padding:25px;font-size:12px}table{width:100%;border-collapse:collapse;font-size:11px}td,th{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}.footer{text-align:center;color:#65758a;font-size:10px;padding:25px}
+@media(max-width:1000px){.modules{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.side{width:60px;padding:18px 7px}.brand{margin:0 3px 30px}.brand div:last-child,.label,.nav span:last-child,.bottom{display:none}.nav{justify-content:center;padding:13px 3px;font-size:0}.columns{grid-template-columns:1fr}.wrap{padding:18px 13px}.top{padding:0 14px}.hero{padding:22px}.hero h1{font-size:22px}.orb{width:60px;height:60px;font-size:32px}.modules{gap:8px}.card{padding:13px}.card p{line-height:1.5}}
+.nav{ text-decoration:none;cursor:pointer}.module-card{display:block;width:100%;font:inherit;text-align:left;color:inherit;cursor:pointer;transition:transform .18s,border-color .18s;outline:none}.module-card:hover,.module-card:focus{transform:translateY(-3px);border-color:var(--mint)}.module-card:focus-visible{box-shadow:0 0 0 3px #78e0b555}.toolbox{margin-top:16px;scroll-margin-top:18px}.toolbox[hidden]{display:none}.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tool-actions{display:flex;gap:8px;flex-wrap:wrap}.tool-actions button,.tool-select{border:1px solid var(--line);background:#172331;color:var(--text);padding:10px 13px;border-radius:8px;cursor:pointer}.tool-actions button.primary-action,button.primary-action{background:var(--mint);color:#082117;border:0;font-weight:800}.tool-select{min-width:90px}.big-number{font-size:34px;font-weight:800;color:var(--mint);margin:12px 0}.beat-dots{display:flex;gap:10px;margin:14px 0}.beat-dot{width:34px;height:34px;border-radius:50%;border:1px solid #536477;background:#1a2634;display:grid;place-items:center;color:#aebbc9}.beat-dot.active{background:var(--mint);color:#082117;border-color:var(--mint);transform:scale(1.12)}.result-line{font-size:12px;color:#b8c7d4;line-height:1.7;margin-top:10px}.toolbox h2{font-size:17px}.module-card{user-select:none}.learn{margin-top:30px}.learnhead{margin:0 0 16px}.learnhead h2{font-size:23px;margin:10px 0 7px}.learnhead p{font-size:12px;color:var(--muted);line-height:1.6}.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lesson{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;margin-bottom:12px}.lesson h3{font-size:14px;margin:0 0 9px;color:#dcebe5}.lesson p,.lesson li{font-size:12px;color:#aebbc9;line-height:1.75}.lesson p{margin:0}.lesson ol{padding-left:19px;margin:8px 0 0}.photo-lesson{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;align-items:center}.photo-lesson img{width:100%;height:auto;border-radius:10px;display:block}.photo-lesson .note{margin-top:12px}@media(max-width:700px){.lesson-grid,.photo-lesson{grid-template-columns:1fr}.learnhead h2{font-size:19px}}
+
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.compare-file{border:1px dashed #40566b;border-radius:11px;background:#0d1520;padding:16px;display:flex;flex-direction:column;gap:9px}.compare-file input{width:100%;color:#aebbc9;font-size:11px}.compare-file b{font-size:13px}.compare-file small{color:var(--muted);line-height:1.5}.compare-status{font-size:11px;color:#b6c5d4;margin-top:10px;white-space:pre-wrap}.compare-results{display:none;margin-top:16px}.compare-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.compare-kpis>div{background:#0d1721;border:1px solid var(--line);padding:12px;border-radius:9px}.compare-kpis small{display:block;color:var(--muted);font-size:10px}.compare-kpis strong{display:block;color:var(--mint);font-size:20px;margin-top:6px}.pitch-table{max-height:340px;overflow:auto;margin-top:12px}.pitch-table table{min-width:560px}.pill-good{color:#78e0b5}.pill-warn{color:#f4bd7a}.compare-results .note{max-width:950px}@media(max-width:700px){.compare-grid{grid-template-columns:1fr}.compare-kpis{grid-template-columns:1fr 1fr}}
+.takes-list{display:grid;gap:7px}.take-item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#111e2a;border:1px solid var(--line);padding:8px 10px;border-radius:8px;font-size:11px}.take-item button{border:1px solid var(--line);background:#172331;color:var(--text);padding:5px 8px;border-radius:6px;cursor:pointer}.mic-warning{color:#f4bd7a}.mic-ok{color:var(--mint)}.attempt-history{background:#0d1520;border:1px solid var(--line);border-radius:10px;padding:12px}.attempt-history h3{margin:0 0 8px}.takes-list:empty{display:none}</style></head><body><div class="app">
+<aside class="side"><div class="brand"><div class="logo">A</div><div><b>AI ANALYTIC</b><small>MUSIC INTELLIGENCE</small></div></div><div class="label">WORKSPACE</div>
+<a class="nav active" href="#overview">▦ <span>Обзор</span></a><a class="nav" href="#assistant">✧ <span>Универсальный AI-чат</span></a><a class="nav" href="#vocal-compare">⇄ <span>Проверка ученика</span></a><a class="nav" href="#vocal-school">♫ <span>Школа вокала</span></a><a class="nav" href="#conductor-school">⌁ <span>Школа дирижирования</span></a><a class="nav" href="#history">◷ <span>История анализов</span></a>
+<div class="bottom"><span class="status">●</span> Система готова<br><br>AI ANALYTIC · WEB MVP</div></aside>
+<main><header class="top"><div class="crumb">Workspace　/　Обзор</div><div class="actions"><button class="btnsmall" id="lang">ҚАЗ</button><div class="avatar">AA</div></div></header>
+<div class="wrap" id="overview"><section class="hero"><div><div class="eyebrow">✦ YOUR AI MUSIC ASSISTANT</div><h1 id="welcome">Добро пожаловать в AI ANALYTIC</h1><p id="desc">Интеллектуальная платформа для музыкального образования. Анализируйте исполнение, изучайте музыку и получайте персональные рекомендации.</p></div><div class="orb">♫</div></section>
+<h2 class="section" id="modulesTitle">Направления платформы</h2><div class="modules">
+<button class="card module-card" type="button" onclick="document.getElementById('vocal-school').scrollIntoView({behavior:'smooth'})"><div class="ico">♫</div><h3>AI VOCAL</h3><p>Интонация · Ноты · Голос</p><span class="tag">● Базовый анализ доступен</span></button>
+<button class="card module-card" type="button" onclick="document.getElementById('vocal-compare').scrollIntoView({behavior:'smooth'})"><div class="ico b">⇄</div><h3>AI VOCAL COACH</h3><p>Оригинал · Ученик · Сравнение</p><span class="tag">● Сравнить исполнение →</span></button>
+<button class="card module-card" type="button" onclick="openTool('music-tools')"><div class="ico p">♬</div><h3>AI MUSIC</h3><p>Ноты · Тональности · Ритм</p><span class="tag">● Открыть инструменты →</span></button>
+<button class="card module-card" type="button" onclick="openTool('conductor-tools')"><div class="ico o">⌁</div><h3>AI CONDUCTOR</h3><p>Схемы дирижирования · Метроном</p><span class="tag">● Открыть тренажёр →</span></button>
+<button class="card module-card" type="button" onclick="document.getElementById('assistant').scrollIntoView({behavior:'smooth'})"><div class="ico b">✧</div><h3>AI TEACHER</h3><p>Универсальный AI-помощник</p><span class="tag">● Перейти в чат →</span></button></div>
+<section class="panel toolbox" id="music-tools" hidden><div class="panelhead"><div><h2>AI MUSIC · Музыкальная лаборатория</h2><p>Интерактивные инструменты для изучения нот, тональностей, интервалов и ритма.</p></div><button class="btnsmall" type="button" onclick="closeTool('music-tools')">Закрыть ×</button></div><div class="tool-grid"><div class="lesson"><h3>Построитель гаммы</h3><p>Выберите основную ноту и тип гаммы — получите последовательность нот.</p><p style="margin-top:12px"><select class="tool-select" id="rootNote"><option>До</option><option>Ре</option><option>Ми</option><option>Фа</option><option>Соль</option><option>Ля</option><option>Си</option></select> <select class="tool-select" id="scaleType"><option value="major">Мажор</option><option value="minor">Натуральный минор</option></select> <button class="primary-action" type="button" onclick="buildScale()">Построить</button></p><div class="result-line" id="scaleResult">Выберите параметры и нажмите «Построить».</div></div><div class="lesson"><h3>Метроном и ритм</h3><p>Установите скорость и включите ровный пульс для занятий.</p><div class="big-number"><span id="musicBpm">80</span> <small style="font-size:12px;color:var(--muted)">BPM</small></div><input id="musicTempo" type="range" min="40" max="200" value="80" style="width:100%"><div class="tool-actions"><button type="button" class="primary-action" id="musicMetroBtn" onclick="toggleMetro('music')">▶ Старт</button><button type="button" onclick="tapTempo()">⌁ Tap tempo</button></div><div class="result-line" id="tapResult">Нажимайте Tap tempo в такт музыке.</div></div></div></section>
+<section class="panel toolbox" id="conductor-tools" hidden><div class="panelhead"><div><h2>AI CONDUCTOR · Тренажёр дирижёра</h2><p>Практикуйте базовые схемы тактирования 2/4, 3/4 и 4/4 под метроном.</p></div><button class="btnsmall" type="button" onclick="closeTool('conductor-tools')">Закрыть ×</button></div><div class="tool-grid"><div class="lesson"><h3>Схема тактирования</h3><p>Выберите размер. Подсветка показывает текущую долю.</p><p style="margin-top:12px"><select class="tool-select" id="beatSize" onchange="setBeatSize()"><option value="2">2/4</option><option value="3">3/4</option><option value="4" selected>4/4</option></select> <label style="font-size:12px;color:var(--muted)">Темп <input id="conductorTempo" type="number" min="40" max="200" value="80" style="width:65px;background:#0c141e;color:white;border:1px solid var(--line);padding:8px;border-radius:7px"></label></p><div class="beat-dots" id="beatDots"><span class="beat-dot">1</span><span class="beat-dot">2</span><span class="beat-dot">3</span><span class="beat-dot">4</span></div><div class="big-number" id="beatCounter">Готовы?</div><div class="tool-actions"><button class="primary-action" type="button" id="conductorBtn" onclick="toggleMetro('conductor')">▶ Начать упражнение</button><button type="button" onclick="stepBeat()">Следующая доля →</button></div></div><div class="lesson"><h3>Подсказки по жесту</h3><div class="result-line" id="beatHint"><b>4/4:</b> 1 — вниз; 2 — внутрь; 3 — наружу; 4 — вверх. Движения плавные, точка доли ясная.</div><p style="margin-top:12px">Держите плечи расслабленными, локти свободными, кисти — в поле зрения исполнителей. Правая рука обычно показывает метр, левая помогает формировать фразу и давать вступления.</p></div></div></section>
+<div class="columns"><section class="panel"><div class="panelhead"><div><h2 id="uploadTitle">Проверить вокальную запись</h2><p id="uploadDesc">Загрузите аудио с одной мелодической линией для базовой оценки основной частоты.</p></div><span style="color:var(--mint);font-size:22px">♫</span></div>
+<label class="drop"><input id="audio" type="file" accept=".wav,.flac,.ogg,.aiff,.aif,audio/*"><span class="up">↑</span><b id="filename">Выберите аудиофайл</b><small>WAV / FLAC / OGG / AIFF · до 50 MB</small></label><button class="primary" id="analyze" disabled>Анализировать запись →</button><div class="result" id="result"><b>Результат технического анализа</b><div class="metrics"><div><small>Длительность</small><b id="duration">—</b></div><div><small>Оценка частоты</small><b id="pitch">—</b></div><div><small>Ближайшая нота</small><b id="note">—</b></div></div><p id="caveat" style="color:#9db3aa;font-size:10px">Оценка основной частоты для выбранного аудиофрагмента. Не является экспертной оценкой вокала.</p></div><div class="note" id="disclaimer">Важно: для точного анализа используйте чистую запись без аккомпанемента. Этот прототип не оценивает дыхание, тембр и художественную выразительность.</div></section>
+<section class="panel" id="assistant"><div class="panelhead"><div><h2>Универсальный AI-помощник</h2><p id="chatDesc">Общайтесь на любые темы: музыка, погода, учёба, языки, технологии и повседневные вопросы.</p></div><span class="tag">● READY</span></div><div class="chat" id="chat"><div class="welcome">✧<br><b>Чем могу помочь?</b><br>Задайте вопрос музыкальному помощнику</div></div><form class="chatform" id="chatform"><input id="question" placeholder="Например: как улучшить интонацию?"><button type="button" id="chatSend" aria-label="Отправить сообщение">↑</button></form><div class="note">Ответы AI работают при публикации на Vercel (серверная функция /api/chat и ключ OPENAI_API_KEY в настройках проекта). При открытии файла напрямую или на статическом хостинге чат недоступен.</div></section></div>
+
+<section class="panel" id="vocal-compare" style="margin-top:16px;scroll-margin-top:18px">
+ <div class="panelhead"><div><span class="eyebrow">AI VOCAL COACH · УЧЕБНЫЙ АНАЛИЗ</span><h2 style="margin-top:7px">Сравнение оригинала и исполнения ученика</h2><p>Сначала загрузите оригинал песни, затем запись ученика. Система извлечёт мелодическую линию, выровняет фрагменты и найдёт места с расхождением по высоте нот.</p></div><span style="font-size:24px;color:var(--mint)">⇄</span></div>
+ <div class="compare-grid">
+  <label class="compare-file"><span class="up" style="width:max-content">1</span><b>Оригинал песни</b><small>Лучше использовать запись с отчётливо слышимой вокальной мелодией. Если есть минусовка или вокальная дорожка отдельно — выбирайте её.</small><input id="referenceAudio" type="file" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg,.aiff"></label>
+  <div class="compare-file" id="studentRecorder"><span class="up" style="width:max-content">2</span><b>Исполнение ученика — запись прямо на сайте</b><small>Сделайте несколько дублей. Каждый остановленный дубль сохранится в списке, и затем можно сравнить все попытки с оригиналом.</small><div class="tool-actions" style="margin-top:12px"><button class="primary-action" id="recordStart" type="button">● Начать запись</button><button type="button" id="recordStop" disabled>■ Остановить</button></div><div class="compare-status" id="recordStatus" aria-live="polite">Проверяем доступность микрофона…</div><div id="micHelp" class="note" style="margin-top:7px"></div><audio id="studentPlayback" controls style="display:none;width:100%;margin-top:10px"></audio><small id="recordDuration"></small><div id="takesList" class="takes-list" style="margin-top:10px"></div><details style="margin-top:10px"><summary style="cursor:pointer;color:var(--muted)">Или загрузить готовую запись</summary><input id="studentAudio" type="file" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg,.aiff" style="margin-top:10px"></details></div>
+ </div>
+ <div class="tool-actions" style="margin-top:12px"><button class="primary-action" id="compareBtn" type="button" disabled>Сравнить все дубли с оригиналом →</button><button type="button" id="clearCompare" onclick="clearComparison()">Очистить</button></div>
+ <div class="compare-status" id="compareStatus">Выберите оба аудиофайла. Анализ выполняется прямо в браузере; файлы не отправляются на сервер.</div>
+ <div id="attemptHistory" class="attempt-history" style="display:none;margin-top:16px"><h3 style="font-size:14px">Прогресс по попыткам</h3><div class="pitch-table"><table><thead><tr><th>Дубль</th><th>Совпадение</th><th>Среднее отклонение</th><th>Ошибок интонации</th><th>Изменение</th></tr></thead><tbody id="attemptRows"></tbody></table></div></div>
+ <div class="compare-results" id="compareResults"><div class="compare-kpis"><div><small>Совпадение по высоте</small><strong id="matchScore">—</strong></div><div><small>Среднее отклонение</small><strong id="avgCents">—</strong></div><div><small>Найдено проблемных фрагментов</small><strong id="errorCount">—</strong></div></div>
+ <div class="result-line" id="coachSummary"></div><div class="pitch-table"><table><thead><tr><th>Время</th><th>Оригинал</th><th>Ученик</th><th>Отклонение</th><th>Комментарий</th></tr></thead><tbody id="compareRows"></tbody></table></div>
+ <p class="note">Ограничения прототипа: автоматическое выделение мелодии из полного микса может ошибаться, особенно при громком аккомпанементе, хоре, вибрато и полифонии. Для наиболее надёжного результата используйте отдельную вокальную дорожку или чистое сольное исполнение. «Пение в нос» по одной лишь высоте нот определить нельзя: для такой оценки нужен отдельный обученный акустический анализ тембра/резонанса и проверка преподавателем. Сейчас эта функция не выставляет ложный диагноз.</p></div>
+</section>
+
+<section class="panel history" id="history"><div class="panelhead"><div><h2 id="historyTitle">Последние анализы</h2><p>История текущего сеанса браузера</p></div></div><div class="empty" id="empty">Пока нет анализов. Загрузите аудиофайл, чтобы начать.</div><div style="overflow:auto"><table id="table" hidden><thead><tr><th>Файл</th><th>Длительность</th><th>Частота</th><th>Нота</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+
+<section class="learn" id="vocal-school">
+ <div class="learnhead"><span class="eyebrow">ОБУЧАЮЩАЯ БИБЛИОТЕКА · 01</span><h2>Школа вокала: от первых звуков до осознанного пения</h2><p>Краткий учебный курс для начинающих. Читайте последовательно и пробуйте упражнения без напряжения.</p></div>
+ <div class="lesson-grid">
+  <article class="lesson"><h3>Что такое музыка, звук и пение?</h3><p><b>Музыка</b> — искусство организованных звуков во времени. В ней важны высота, длительность, громкость, тембр и тишина. <b>Звук</b> возникает из колебаний и воспринимается слухом. <b>Пение</b> — создание музыкальных звуков голосовым аппаратом с помощью дыхания, работы голосовых складок и резонаторов.</p></article>
+  <article class="lesson"><h3>Что такое ноты?</h3><p>Нота обозначает музыкальный звук определённой высоты и длительности. Основные названия: до, ре, ми, фа, соль, ля, си. На нотном стане из пяти линий положение ноты показывает высоту, а её вид — длительность. Скрипичный ключ чаще используют для высоких партий, басовый — для низких.</p></article>
+  <article class="lesson"><h3>Академическое и народное пение</h3><p><b>Академическое пение</b> опирается на выстроенную вокальную технику, устойчивое дыхание, ровное звучание и правила классической вокальной школы. <b>Народное пение</b> связано с традицией конкретного народа: манерой произношения, орнаментикой, тембром, языком и региональными особенностями. Ни один стиль не «лучше» другого — у них разные художественные задачи.</p></article>
+  <article class="lesson"><h3>Дыхательная опора — что это?</h3><p>Опора — координация спокойного вдоха и управляемого выдоха, при которой певец не выталкивает звук горлом. Вдох ощущается свободным и бесшумным; рёбра и корпус сохраняют эластичность, а выдох расходуется постепенно. Не нужно чрезмерно выпячивать живот, зажимать пресс или задерживать дыхание.</p></article>
+  <article class="lesson"><h3>Как правильно начинать петь</h3><ol><li>Встаньте устойчиво, не поднимайте плечи.</li><li>Освободите челюсть, шею и язык.</li><li>Сделайте тихий естественный вдох.</li><li>Начните с удобной средней ноты на мягком «м» или «н».</li><li>Пойте короткую фразу без форсирования и проверьте, чтобы звук не вызывал боли.</li></ol></article>
+  <article class="lesson"><h3>Ежедневная разминка</h3><p>2 минуты мягкого дыхания, 2 минуты губной трели, затем лёгкие скольжения на удобном диапазоне и простые пятиступенные распевки. Увеличивайте нагрузку постепенно. При боли, охриплости или потере голоса прекратите упражнение и дайте голосу отдохнуть.</p></article>
+ </div>
+</section>
+<section class="learn" id="conductor-school">
+ <div class="learnhead"><span class="eyebrow">ОБУЧАЮЩАЯ БИБЛИОТЕКА · 02</span><h2>Школа дирижирования: жест, метр и выразительность</h2><p>Основы для начинающих дирижёров и студентов музыкальных учебных заведений.</p></div>
+ <div class="lesson-grid">
+  <article class="lesson"><h3>Что делает дирижёр?</h3><p>Дирижёр объединяет исполнителей, задаёт общий пульс, темп, характер звучания, вступления, снятия и баланс ансамбля. Его жест должен быть ясным, экономным и понятным музыкантам.</p></article>
+  <article class="lesson"><h3>Ноты и партитура</h3><p>Партитура — запись партий всех инструментов или голосов. Перед репетицией дирижёр изучает ключи, тональность, размер, темп, динамику, вступления и сложные места, чтобы заранее понимать музыкальную форму.</p></article>
+  <article class="lesson"><h3>Темп и метр</h3><p><b>Темп</b> — скорость музыкального движения, часто обозначается числом ударов в минуту (BPM) и словами вроде Andante или Allegro. <b>Метр</b> — закономерное чередование сильных и слабых долей. Дирижёр показывает пульс и помогает ансамблю сохранять единство.</p></article>
+  <article class="lesson"><h3>Размеры 2/4, 3/4 и 4/4</h3><p>В размере <b>2/4</b> два основных движения: первая доля вниз, вторая вверх. В <b>3/4</b> три доли: вниз, в сторону, вверх. В <b>4/4</b> четыре доли: вниз, внутрь, наружу, вверх. Это базовые схемы; направление и амплитуда могут адаптироваться к музыке.</p></article>
+  <article class="lesson"><h3>Постановка корпуса и рук</h3><p>Стойте устойчиво, плечи опущены, локти свободны и немного отведены от корпуса. Кисти находятся в поле зрения исполнителей, запястья гибкие, пальцы естественно собраны, но не напряжены. Не поднимайте плечи и не дирижируйте только пальцами.</p></article>
+  <article class="lesson"><h3>Как держать руки и показывать долю</h3><p>Правая рука обычно ведёт метрическую схему и показывает пульс; левая помогает давать вступления, поддерживать фразу, динамику и баланс. Точка доли должна быть ясной, траектория — плавной, а подготовительный жест — заранее предупреждать исполнителя о вступлении.</p></article>
+ </div>
+ <article class="lesson photo-lesson"><div><h3>Фотопримеры: базовые положения рук дирижёра</h3><p>На изображении показаны четыре учебных варианта: нейтральная исходная позиция, приглашающий жест, ясная первая доля и формирование музыкальной фразы. Используйте их как визуальную подсказку, а точность жеста отрабатывайте перед зеркалом и с преподавателем.</p><p class="note">Иллюстрация учебная: это не универсальный шаблон для всех произведений и составов.</p></div><img src="conducting-hands.png" alt="Четыре примера положения рук начинающего дирижёра" onerror="this.style.display='none'"></article>
+ <article class="lesson"><h3>План тренировки на 10 минут</h3><ol><li>2 минуты — устойчивая стойка и расслабление плеч.</li><li>3 минуты — равномерное движение схемы 2/4 под метроном.</li><li>3 минуты — схемы 3/4 и 4/4, сохраняя одинаковый пульс.</li><li>2 минуты — подготовительный жест, вступление и мягкое снятие звука.</li></ol></article>
+</section>
+<div class="footer">© 2026 AI ANALYTIC · MUSIC EDUCATION INTELLIGENCE</div></div></main></div>
+<script>
+const audio=document.getElementById('audio'), analyze=document.getElementById('analyze');let selected=null,lang='ru';
+audio.onchange=()=>{selected=audio.files[0];document.getElementById('filename').textContent=selected?selected.name:'Выберите аудиофайл';analyze.disabled=!selected};
+const names=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];let records=[];
+function estimate(buffer,sr){let x=buffer.getChannelData(0),start=Math.floor(x.length*.15),end=Math.min(x.length,start+sr*2),a=Float32Array.from(x.subarray(start,end));let mean=a.reduce((s,v)=>s+v,0)/a.length;for(let i=0;i<a.length;i++)a[i]-=mean;let rms=Math.sqrt(a.reduce((s,v)=>s+v*v,0)/a.length);let hz=null;if(rms>=.0001){const minLag=Math.floor(sr/1000),maxLag=Math.min(Math.floor(a.length/2),Math.floor(sr/65)),sc=new Float32Array(maxLag+2);let best=-1;for(let lag=minLag;lag<=maxLag;lag++){let c=0,e1=0,e2=0;for(let i=0;i<a.length-lag;i+=4){c+=a[i]*a[i+lag];e1+=a[i]*a[i];e2+=a[i+lag]*a[i+lag]}const v=c/Math.sqrt((e1*e2)||1);sc[lag]=v;if(v>best)best=v}if(best>.5){for(let lag=minLag+1;lag<maxLag;lag++){if(sc[lag]>=best*.9&&sc[lag]>=sc[lag-1]&&sc[lag]>=sc[lag+1]){hz=sr/lag;break}}}}if(hz&&(hz<65||hz>1000))hz=null;let note='—';if(hz){let m=Math.round(69+12*Math.log2(hz/440));note=names[(m%12+12)%12]+(Math.floor(m/12)-1)}return{duration:buffer.duration,hz,note}}
+analyze.onclick=async()=>{if(!selected)return;analyze.disabled=true;analyze.textContent='Анализируем…';try{let ctx=new(window.AudioContext||window.webkitAudioContext)(),buf=await ctx.decodeAudioData(await selected.arrayBuffer()),r=estimate(buf,buf.sampleRate);document.getElementById('duration').textContent=r.duration.toFixed(2)+' сек';document.getElementById('pitch').textContent=r.hz?r.hz.toFixed(1)+' Hz':'Не определена';document.getElementById('note').textContent=r.note;document.getElementById('result').style.display='block';records.unshift({name:selected.name,...r});document.getElementById('empty').hidden=true;document.getElementById('table').hidden=false;document.getElementById('rows').innerHTML=records.map(v=>`<tr><td>${v.name.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}</td><td>${v.duration.toFixed(2)} сек</td><td>${v.hz?v.hz.toFixed(1)+' Hz':'—'}</td><td>${v.note}</td></tr>`).join('');await ctx.close()}catch(e){alert('Не удалось открыть аудио. Попробуйте WAV или FLAC.')}finally{analyze.disabled=false;analyze.textContent='Анализировать запись →'}};
+const translations={kk:{welcome:'AI ANALYTIC платформасына қош келдіңіз',desc:'Музыкалық білімге арналған интеллектуалды платформа. Орындауды талдаңыз, музыканы үйреніңіз және жеке ұсыныстар алыңыз.',modulesTitle:'Платформа бағыттары',uploadTitle:'Вокал жазбасын тексеру',uploadDesc:'Негізгі жиілікті бастапқы бағалау үшін бір әуендік желісі бар аудионы жүктеңіз.',disclaimer:'Маңызды: таза, сүйемелдеусіз жазбаны қолданыңыз. Бұл прототип тыныс алуды, тембрді және көркем мәнерді бағаламайды.',chatDesc:'Вокал, нота, музыка теориясы немесе дирижерлеу туралы сұрақ қойыңыз.',historyTitle:'Соңғы талдаулар',empty:'Әзірге талдау жоқ. Бастау үшін аудио жүктеңіз.'}};
+document.getElementById('lang').onclick=()=>{lang=lang==='ru'?'kk':'ru';document.getElementById('lang').textContent=lang==='ru'?'ҚАЗ':'РУС';let t=translations[lang];if(t)Object.keys(t).forEach(k=>{let el=document.getElementById(k);if(el)el.textContent=t[k]});else location.reload()};
+// Универсальный AI-чат: отправка по кнопке и Enter.
+const chatForm=document.getElementById('chatform');
+const chatInput=document.getElementById('question');
+const chatSendButton=document.getElementById('chatSend') || chatForm.querySelector('button');
+let chatSending=false;
+function getChatApiUrl(){
+  if(window.AI_CHAT_ENDPOINT) return window.AI_CHAT_ENDPOINT;
+  if(location.protocol==='http:' || location.protocol==='https:'){
+    if((location.hostname==='localhost'||location.hostname==='127.0.0.1') && location.port && !['8000','3000'].includes(location.port)) return 'http://localhost:8000/api/chat';
+    return '/api/chat';
+  }
+  return 'http://localhost:8000/api/chat';
+}
+function addChatBubble(text,kind){
+  const chat=document.getElementById('chat');
+  const welcome=chat.querySelector('.welcome'); if(welcome) welcome.remove();
+  const el=document.createElement('div'); el.className='bubble '+kind; el.textContent=text; chat.appendChild(el); chat.scrollTop=chat.scrollHeight; return el;
+}
+async function sendChatMessage(){
+  if(chatSending) return;
+  const message=chatInput.value.trim();
+  if(!message){ chatInput.focus(); return; }
+  chatSending=true;
+  addChatBubble(message,'user');
+  chatInput.value=''; chatInput.disabled=true; chatSendButton.disabled=true; chatSendButton.textContent='…';
+  const pending=addChatBubble('Отправляю запрос AI…','bot');
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),45000);
+  try{
+    const endpoint=getChatApiUrl();
+    const response=await fetch(endpoint,{
+      method:'POST',
+      mode:'cors',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({message:message,language:lang}),
+      signal:controller.signal
+    });
+    const raw=await response.text();
+    if(response.status===405||response.status===404||/UnsupportedHttpVerb/i.test(raw)){
+      const unsupported=/UnsupportedHttpVerb/i.test(raw)||response.status===405;
+      throw new Error((unsupported?'Адрес '+endpoint+' не принимает POST-запросы (UnsupportedHttpVerb / HTTP 405): сайт открыт со статического хостинга, где нет серверной функции.':'Адрес '+endpoint+' не найден (HTTP 404): серверная функция api/chat.js не опубликована.')+' Откройте сайт по адресу проекта на Vercel (https://....vercel.app), где в корне репозитория лежит папка api/chat.js, либо задайте адрес backend: window.AI_CHAT_ENDPOINT=\'https://ваш-проект.vercel.app/api/chat\'.');
+    }
+    const contentType=(response.headers.get('content-type')||'').toLowerCase();
+    let data=null;
+    if(raw.trim()){
+      try{ data=JSON.parse(raw); }
+      catch(_){
+        // Некоторые простые backend-реализации возвращают обычный текст, а не JSON.
+        const looksLikeHtml=/^\s*<(?:!doctype|html|head|body)\b/i.test(raw);
+        if(response.ok && !looksLikeHtml && !contentType.includes('text/html')){
+          pending.textContent=raw.trim();
+          return;
+        }
+        const preview=raw.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,220);
+        throw new Error('API вернул не JSON (HTTP '+response.status+', '+(contentType||'тип ответа не указан')+'). '+(preview?'Ответ сервера: '+preview:'Тело ответа пустое.')+' Адрес: '+endpoint);
+      }
+    }
+    if(!response.ok) throw new Error((data&&(data.detail||data.error||data.message))||('Ошибка сервера HTTP '+response.status));
+    const answer=data&&(data.reply??data.answer??data.output??data.response??(typeof data.message==='string'?data.message:null));
+    if(typeof answer!=='string'||!answer.trim()){
+      const keys=data&&typeof data==='object'?Object.keys(data).join(', '):'пустой ответ';
+      throw new Error('Сервер ответил успешно, но не передал текст ответа. Полученные поля: '+(keys||'нет')+'. Ожидается поле reply, answer, output или response.');
+    }
+    pending.textContent=answer+(data.mode==='demo'?'\n\n[Демонстрационный ответ: для полноценного AI настройте ключ API на сервере.]':'');
+  }catch(err){
+    let reason;
+    if(err.name==='AbortError') reason='Истекло время ожидания ответа (45 секунд).';
+    else if(err instanceof TypeError) reason='Браузер не смог подключиться к '+getChatApiUrl()+'. Убедитесь, что backend запущен, адрес верный и CORS разрешён.';
+    else reason=err.message;
+    pending.textContent='Сообщение не удалось обработать: '+reason+'\n\nТекст вопроса сохранён — нажмите отправить ещё раз после исправления подключения.';
+    chatInput.value=message;
+  }finally{
+    clearTimeout(timeout);
+    chatSending=false; chatInput.disabled=false; chatSendButton.disabled=false; chatSendButton.textContent='↑'; chatInput.focus();
+    document.getElementById('chat').scrollTop=document.getElementById('chat').scrollHeight;
+  }
+}
+chatSendButton.addEventListener('click',sendChatMessage);
+chatForm.addEventListener('submit',e=>{e.preventDefault();sendChatMessage();});
+chatInput.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChatMessage();}
+});
+
+let metroTimer=null,beatIndex=0,tapTimes=[];
+function openTool(id){document.querySelectorAll('.toolbox').forEach(x=>x.hidden=true);const el=document.getElementById(id);el.hidden=false;el.scrollIntoView({behavior:'smooth',block:'start'});if(id==='conductor-tools')setBeatSize()}
+function closeTool(id){stopMetro();document.getElementById(id).hidden=true}
+const chromatic=['До','До♯','Ре','Ре♯','Ми','Фа','Фа♯','Соль','Соль♯','Ля','Ля♯','Си'];
+function buildScale(){const roots={'До':0,'Ре':2,'Ми':4,'Фа':5,'Соль':7,'Ля':9,'Си':11};const steps=document.getElementById('scaleType').value==='major'?[0,2,4,5,7,9,11]:[0,2,3,5,7,8,10];const r=roots[document.getElementById('rootNote').value];document.getElementById('scaleResult').textContent=steps.map(n=>chromatic[(r+n)%12]).join(' · ')+' · '+chromatic[r]+' (октава)'}
+const musicTempo=document.getElementById('musicTempo');musicTempo.oninput=()=>document.getElementById('musicBpm').textContent=musicTempo.value;
+function toggleMetro(kind){if(metroTimer){stopMetro();return}if(kind==='music'){const bpm=+musicTempo.value;document.getElementById('musicMetroBtn').textContent='■ Стоп';metroTimer=setInterval(()=>tone(),60000/bpm)}else{const bpm=Math.max(40,Math.min(200,+document.getElementById('conductorTempo').value||80));document.getElementById('conductorBtn').textContent='■ Остановить';metroTimer=setInterval(()=>stepBeat(),60000/bpm);stepBeat()}}
+function stopMetro(){if(metroTimer){clearInterval(metroTimer);metroTimer=null}const m=document.getElementById('musicMetroBtn'),c=document.getElementById('conductorBtn');if(m)m.textContent='▶ Старт';if(c)c.textContent='▶ Начать упражнение'}
+let clickCtx=null;
+function tone(){try{const C=window.AudioContext||window.webkitAudioContext;if(!clickCtx)clickCtx=new C();if(clickCtx.state==='suspended')clickCtx.resume();const ctx=clickCtx,o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;g.gain.setValueAtTime(.08,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.06);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.06)}catch(e){}}
+function setBeatSize(){const n=+document.getElementById('beatSize').value;document.getElementById('beatDots').innerHTML=Array.from({length:n},(_,i)=>`<span class="beat-dot">${i+1}</span>`).join('');beatIndex=0;const hints={2:'1 — вниз; 2 — вверх. Держите траекторию компактной и упругой.',3:'1 — вниз; 2 — в сторону; 3 — вверх. Третья доля приводит руку к исходной точке.',4:'1 — вниз; 2 — внутрь; 3 — наружу; 4 — вверх. Движения плавные, точка доли ясная.'};document.getElementById('beatHint').innerHTML='<b>'+n+'/4:</b> '+hints[n]}
+function stepBeat(){const dots=[...document.querySelectorAll('#beatDots .beat-dot')];if(!dots.length)return;dots.forEach(d=>d.classList.remove('active'));dots[beatIndex].classList.add('active');document.getElementById('beatCounter').textContent='Доля '+(beatIndex+1)+' / '+dots.length;tone();beatIndex=(beatIndex+1)%dots.length}
+function tapTempo(){const now=Date.now();tapTimes.push(now);if(tapTimes.length>5)tapTimes.shift();if(tapTimes.length>1){const diffs=tapTimes.slice(1).map((v,i)=>v-tapTimes[i]);const bpm=Math.round(60000/(diffs.reduce((a,b)=>a+b,0)/diffs.length));document.getElementById('tapResult').textContent='Ваш темп: '+bpm+' BPM';musicTempo.value=Math.max(40,Math.min(200,bpm));document.getElementById('musicBpm').textContent=musicTempo.value}else document.getElementById('tapResult').textContent='Ещё раз нажмите в такт…'}
+
+// AI VOCAL COACH: local pitch contour comparison (prototype)
+const refInput=document.getElementById('referenceAudio'),stuInput=document.getElementById('studentAudio'),compareBtn=document.getElementById('compareBtn');
+let studentRecordingFile=null,mediaRecorder=null,recordChunks=[],recordStartedAt=0,recordTimer=null,studentStream=null,studentPlaybackUrl=null;
+let studentTakes=[],activeTakeIndex=-1,attemptResults=[];
+const recordStart=document.getElementById('recordStart'),recordStop=document.getElementById('recordStop'),recordStatus=document.getElementById('recordStatus'),studentPlayback=document.getElementById('studentPlayback');
+const micHelp=document.getElementById('micHelp'),takesList=document.getElementById('takesList');
+async function micEnvironmentMessage(){
+ const secure=!!window.isSecureContext;
+ const hasApi=!!navigator.mediaDevices?.getUserMedia;
+ if(!secure){
+  const local=location.protocol==='file:'?'Файл открыт напрямую (file://).':'Страница открыта в небезопасном контексте или встроенном предпросмотре.';
+  return `${local} Браузер не выдаёт сайтам доступ к микрофону в таком режиме. Откройте проект через HTTPS или локальный адрес http://localhost. Встроенный предпросмотр ChatGPT/песочницы может не поддерживать микрофон.`;
+ }
+ if(!hasApi) return 'Браузер не предоставил API микрофона. Откройте страницу в актуальном Chrome или Edge и проверьте, не запрещён ли микрофон политикой браузера.';
+ let permission='не проверено';
+ try{if(navigator.permissions?.query){const p=await navigator.permissions.query({name:'microphone'});permission=p.state}}catch(e){}
+ let devices=[];
+ try{devices=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput')}catch(e){}
+ const deviceText=devices.length?`Обнаружено устройств ввода: ${devices.length}.`:'Названия устройств пока скрыты браузером до выдачи разрешения.';
+ const permissionText=permission==='denied'?'Доступ запрещён для этого источника. Проверьте разрешение именно для текущего адреса.':permission==='granted'?'Chrome сообщает, что разрешение выдано. Если запись не запускается, возможна блокировка встроенного окна или системного устройства ввода.':'Нажмите «Начать запись» и разрешите доступ во всплывающем запросе браузера.';
+ let frameText=window.self!==window.top?' Страница открыта во встроенном окне (iframe); родительская страница тоже должна разрешать microphone.':'';
+ try{const policy=document.permissionsPolicy||document.featurePolicy;if(policy&&typeof policy.allowsFeature==='function'&&!policy.allowsFeature('microphone'))frameText+=' Политика браузера явно запрещает microphone для этого окна.';}catch(e){}
+ return `Защищённое соединение: да. Разрешение Chrome: ${permission}. ${deviceText} ${permissionText}${frameText}`;
+}
+async function showMicEnvironment(){
+ const secure=!!window.isSecureContext && !!navigator.mediaDevices?.getUserMedia;
+ micHelp.textContent=await micEnvironmentMessage();
+ micHelp.className='note '+(secure?'mic-ok':'mic-warning');
+ if(!secure) recordStatus.textContent='Запись через микрофон недоступна в текущем режиме страницы. Можно загрузить готовую аудиозапись ниже.';
+}
+function renderTakes(){
+ takesList.innerHTML=studentTakes.map((t,i)=>`<div class="take-item"><span><b>Дубль ${i+1}</b> · ${t.duration.toFixed(1)} сек. · ${safeText(t.file.name)}</span><button type="button" data-play-take="${i}">Прослушать</button></div>`).join('');
+ takesList.querySelectorAll('[data-play-take]').forEach(b=>b.addEventListener('click',()=>{const t=studentTakes[Number(b.dataset.playTake)];if(!t)return;if(studentPlaybackUrl)URL.revokeObjectURL(studentPlaybackUrl);studentPlaybackUrl=URL.createObjectURL(t.file);studentPlayback.src=studentPlaybackUrl;studentPlayback.style.display='block';studentPlayback.play().catch(()=>{});activeTakeIndex=Number(b.dataset.playTake);document.getElementById('recordDuration').textContent=`Выбран дубль ${activeTakeIndex+1} · ${t.duration.toFixed(1)} сек.`;updateCompareReady()}));
+}
+function updateCompareReady(){compareBtn.disabled=!(refInput.files.length&&(studentTakes.length||studentRecordingFile||stuInput.files.length));}
+refInput.addEventListener('change',updateCompareReady);
+stuInput.addEventListener('change',()=>{if(stuInput.files.length){studentRecordingFile=stuInput.files[0];studentTakes=[];activeTakeIndex=-1;renderTakes();recordStatus.textContent='Выбрана загруженная запись ученика.'}updateCompareReady()});
+recordStart.addEventListener('click',async()=>{
+ try{
+  if(!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) throw Object.assign(new Error('Текущий адрес не поддерживает доступ к микрофону. Откройте сайт через HTTPS или http://localhost; file:// и встроенный предпросмотр не подходят.'),{name:'InsecureContextError'});
+  if(!window.MediaRecorder) throw Object.assign(new Error('Браузер не поддерживает запись. Используйте актуальный Chrome или Edge.'),{name:'NotSupportedError'});
+  recordStatus.textContent='Ожидаю разрешение браузера на микрофон…';
+  // Сначала используем максимально совместимый запрос. Некоторые драйверы/браузеры
+  // отклоняют расширенные audio constraints, даже если обычный доступ разрешён.
+  try {
+   studentStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  } catch(firstError) {
+   if(firstError.name==='OverconstrainedError' || firstError.name==='ConstraintNotSatisfiedError') {
+    studentStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+   } else { throw firstError; }
+  }
+  const audioTrack=studentStream.getAudioTracks()[0];
+  if(!audioTrack) throw Object.assign(new Error('Браузер не вернул аудиодорожку.'),{name:'NotFoundError'});
+  const settings=audioTrack.getSettings?.()||{};
+  micHelp.textContent='Микрофон подключён'+(settings.deviceId?' и выбран браузером.':'.')+' Можно начинать петь.';
+  const types=['audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'];const mimeType=types.find(t=>MediaRecorder.isTypeSupported(t));
+  mediaRecorder=new MediaRecorder(studentStream,mimeType?{mimeType}:undefined);recordChunks=[];
+  mediaRecorder.ondataavailable=e=>{if(e.data&&e.data.size)recordChunks.push(e.data)};
+  mediaRecorder.onerror=e=>{recordStatus.textContent='Ошибка записи: '+(e.error?.message||'не удалось записать аудио')};
+  mediaRecorder.onstop=()=>{
+   const blob=new Blob(recordChunks,{type:mediaRecorder.mimeType||'audio/webm'});
+   if(!blob.size){recordStatus.textContent='Запись пустая. Проверьте микрофон и повторите.';return}
+   const ext=blob.type.includes('ogg')?'ogg':'webm';const file=new File([blob],`student-take-${studentTakes.length+1}.${ext}`,{type:blob.type});
+   const duration=(Date.now()-recordStartedAt)/1000;studentTakes.push({file,duration});studentRecordingFile=file;activeTakeIndex=studentTakes.length-1;
+   if(studentPlaybackUrl)URL.revokeObjectURL(studentPlaybackUrl);studentPlaybackUrl=URL.createObjectURL(blob);studentPlayback.src=studentPlaybackUrl;studentPlayback.style.display='block';
+   recordStatus.textContent=`Дубль ${studentTakes.length} сохранён. Можете записать следующий или сравнить все попытки.`;
+   document.getElementById('recordDuration').textContent='Последняя запись: '+duration.toFixed(1)+' сек.';
+   recordStart.disabled=false;recordStop.disabled=true;studentStream?.getTracks().forEach(t=>t.stop());studentStream=null;renderTakes();updateCompareReady();
+  };
+  mediaRecorder.start(250);recordStartedAt=Date.now();recordStart.disabled=true;recordStop.disabled=false;recordStatus.textContent='Идёт запись… Исполняйте песню в микрофон.';
+  recordTimer=setInterval(()=>{recordStatus.textContent='Идёт запись… '+((Date.now()-recordStartedAt)/1000).toFixed(0)+' сек.'},500);
+ }catch(e){
+  let msg=e.message;
+  if(e.name==='InsecureContextError')msg='Микрофон недоступен из-за адреса страницы. Откройте сайт через HTTPS или http://localhost. Если вы смотрите сайт во встроенном предпросмотре, скачайте/откройте проект в обычной вкладке браузера через локальный сервер. Пока можно воспользоваться пунктом «Или загрузить готовую запись».';
+  else if(e.name==='NotAllowedError'||e.name==='PermissionDeniedError'){
+   let embedded=window.self!==window.top, policyBlocked=false, policyCheck='';
+   try {
+    const policy=document.permissionsPolicy||document.featurePolicy;
+    if(policy&&typeof policy.allowsFeature==='function'){
+     policyBlocked=!policy.allowsFeature('microphone');
+     policyCheck=policyBlocked?' Политика Permissions-Policy запрещает микрофон для этого окна.':'';
+    }
+   } catch(policyError){}
+   if(policyBlocked){
+    msg='Доступ запрещён политикой встроенного окна (Permissions-Policy), а не обычной настройкой Chrome. Владелец страницы, которая встраивает этот сайт, должен разрешить микрофон для iframe: allow="microphone" и не запрещать его заголовком Permissions-Policy. Если это предпросмотр внутри другого сервиса, откройте сайт отдельно в новой вкладке через HTTPS или http://localhost.';
+   } else if(embedded){
+    msg='Браузер отклонил запрос во встроенном окне. Даже при разрешённом микрофоне для сайта родительская страница должна передать iframe право на микрофон (allow="microphone"). Откройте сайт отдельно в новой вкладке через HTTPS или http://localhost. Если отдельно не заработает, проверьте разрешение для точного адреса сайта и системный выбор устройства ввода Windows.';
+   } else {
+    msg='Chrome отклонил запрос на доступ. Проверьте именно адрес этой страницы: значок слева от адреса → Настройки сайта → Микрофон → Разрешить; затем перезагрузите страницу. Если там уже «Разрешить», откройте chrome://settings/content/microphone, выберите нужное устройство ввода и удалите адрес сайта из списка блокировок. В Windows проверьте, что выбран правильный микрофон в Параметры → Система → Звук → Ввод и включён доступ для классических приложений. Закройте вкладки/программы, которые могут удерживать устройство, и попробуйте снова.';
+   }
+  }
+  else if(e.name==='SecurityError')msg='Браузер заблокировал доступ из-за адреса или политики безопасности. Откройте http://localhost:8080 в обычной вкладке Chrome.';
+  else if(e.name==='NotFoundError'||e.name==='DevicesNotFoundError')msg='Микрофон не найден. Подключите микрофон или выберите устройство ввода в настройках системы.';
+  else if(e.name==='NotReadableError'||e.name==='TrackStartError')msg='Микрофон занят другим приложением или недоступен. Закройте программы видеосвязи и повторите.';
+  else if(e.name==='NotSupportedError')msg='Этот браузер не поддерживает запись. Откройте сайт в актуальном Chrome или Edge.';
+  recordStatus.textContent='Не удалось включить микрофон: '+msg;studentStream?.getTracks().forEach(t=>t.stop());studentStream=null;showMicEnvironment();
+ }
+});
+recordStop.addEventListener('click',()=>{if(mediaRecorder&&mediaRecorder.state!=='inactive'){clearInterval(recordTimer);recordTimer=null;recordStop.disabled=true;mediaRecorder.stop()}});
+showMicEnvironment();
+function midiName(m){const n=['До','До♯','Ре','Ре♯','Ми','Фа','Фа♯','Соль','Соль♯','Ля','Ля♯','Си'];return n[(Math.round(m)%12+12)%12]+' '+(Math.floor(Math.round(m)/12)-1)}
+async function decodePitchTrack(file){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Браузер не поддерживает Web Audio API');const ctx=new AC();try{const buf=await ctx.decodeAudioData(await file.arrayBuffer());const sr=buf.sampleRate,ch=buf.numberOfChannels,len=buf.length;let mono=new Float32Array(len);for(let c=0;c<ch;c++){const d=buf.getChannelData(c);for(let i=0;i<len;i++)mono[i]+=d[i]/ch}const step=Math.max(1,Math.floor(sr/11025)),rate=sr/step,N=Math.floor(len/step),x=new Float32Array(N);for(let i=0;i<N;i++)x[i]=mono[i*step];const win=2048,hop=1103,frames=[];for(let start=0;start+win<x.length;start+=hop){let mean=0;for(let i=0;i<win;i++)mean+=x[start+i];mean/=win;let rms=0;for(let i=0;i<win;i++){const v=x[start+i]-mean;rms+=v*v}rms=Math.sqrt(rms/win);if(rms<.006){frames.push({hz:null,rms,time:start/rate});continue}let bestLag=0,best=-1;const minLag=Math.floor(rate/900),maxLag=Math.min(Math.floor(rate/70),win/2);for(let lag=minLag;lag<=maxLag;lag++){let corr=0,e1=0,e2=0;for(let j=0;j<win-lag;j+=2){const a=x[start+j]-mean,b=x[start+j+lag]-mean;corr+=a*b;e1+=a*a;e2+=b*b}const score=corr/Math.sqrt((e1*e2)||1);if(score>best){best=score;bestLag=lag}}let hz=bestLag?rate/bestLag:null;if(best<.55||hz<70||hz>900)hz=null;frames.push({hz,rms,time:start/rate})}return{frames,duration:buf.duration}}finally{await ctx.close()}}
+function dtwCompare(a,b){const A=a.frames.filter(f=>f.hz),B=b.frames.filter(f=>f.hz);if(A.length<8||B.length<8)throw Error('Недостаточно чистых вокальных фрагментов. Попробуйте записи с более отчётливым голосом.');const stride=Math.max(1,Math.ceil(Math.max(A.length,B.length)/700)),aa=A.filter((_,i)=>i%stride===0),bb=B.filter((_,i)=>i%stride===0);const n=aa.length,m=bb.length;if(n*m>650000)throw Error('Слишком длинные записи для браузерного сравнения. Обрежьте обе записи до нужного куплета.');const dp=Array.from({length:n+1},()=>new Float32Array(m+1).fill(Infinity)),prev=Array.from({length:n+1},()=>new Uint8Array(m+1));dp[0][0]=0;for(let i=1;i<=n;i++){const center=i*m/n,lo=Math.max(1,Math.floor(center-m*.22)-2),hi=Math.min(m,Math.ceil(center+m*.22)+2);for(let j=lo;j<=hi;j++){const ma=69+12*Math.log2(aa[i-1].hz/440),mb=69+12*Math.log2(bb[j-1].hz/440),cost=Math.min(24,Math.abs(ma-mb));let v=dp[i-1][j-1],p=1;if(dp[i-1][j]<v){v=dp[i-1][j];p=2}if(dp[i][j-1]<v){v=dp[i][j-1];p=3}dp[i][j]=v+cost;prev[i][j]=p}}let i=n,j=m,path=[];while(i>0&&j>0){path.push([i-1,j-1]);const p=prev[i][j];if(p===1){i--;j--}else if(p===2)i--;else if(p===3)j--;else break}path.reverse();const seen=new Set(),pairs=[];for(const [ai,bi] of path){const key=ai+':'+bi;if(seen.has(key))continue;seen.add(key);const x=aa[ai],y=bb[bi],ma=69+12*Math.log2(x.hz/440),mb=69+12*Math.log2(y.hz/440),cents=(mb-ma)*100;pairs.push({time:x.time,ref:ma,stu:mb,cents})}return pairs}
+function safeText(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+compareBtn.addEventListener('click',async()=>{
+ const sourceTakes=studentTakes.length?studentTakes.map((t,i)=>({file:t.file,label:'Дубль '+(i+1)})):[{file:studentRecordingFile||stuInput.files[0],label:'Запись ученика'}];
+ if(!refInput.files[0]||!sourceTakes[0].file)return;
+ compareBtn.disabled=true;compareBtn.textContent='Анализируем попытки…';const status=document.getElementById('compareStatus');
+ document.getElementById('compareResults').style.display='none';attemptResults=[];
+ try{
+  status.textContent='Анализирую оригинал…';const ref=await decodePitchTrack(refInput.files[0]);
+  for(let idx=0;idx<sourceTakes.length;idx++){
+   status.textContent=`Сравниваю ${sourceTakes[idx].label} (${idx+1}/${sourceTakes.length})…`;
+   const stu=await decodePitchTrack(sourceTakes[idx].file),pairs=dtwCompare(ref,stu),abs=pairs.map(p=>Math.abs(p.cents)),avg=abs.reduce((a,v)=>a+v,0)/abs.length,good=abs.filter(v=>v<=50).length,score=Math.round(100*good/abs.length),bad=pairs.filter(p=>Math.abs(p.cents)>50);
+   attemptResults.push({label:sourceTakes[idx].label,score,avg:Math.round(avg),errors:bad.length,pairs,bad,duration:stu.duration});
+  }
+  const best=attemptResults[attemptResults.length-1],previous=attemptResults.length>1?attemptResults[attemptResults.length-2]:null;
+  const latestBad=best.bad.sort((x,y)=>Math.abs(y.cents)-Math.abs(x.cents)).slice(0,25).sort((x,y)=>x.time-y.time);
+  document.getElementById('matchScore').textContent=best.score+'%';document.getElementById('avgCents').textContent=best.avg+' cents';document.getElementById('errorCount').textContent=best.errors;
+  document.getElementById('coachSummary').textContent=(previous?(best.score>previous.score?`Последний дубль лучше предыдущего на ${best.score-previous.score} п.п. `:best.score<previous.score?`Последний дубль ниже предыдущего на ${previous.score-best.score} п.п. `:'Результат такой же, как в предыдущем дубле. '):'')+(best.score>=85?'Хорошая близость по высоте: продолжайте работать над стабильностью и фразировкой.':best.score>=65?'Есть заметные расхождения. Начните с фрагментов в таблице и повторяйте их медленно.':'Мелодическая линия существенно отличается от оригинала. Разучивайте короткими фразами, сначала без ускорения.');
+  const rows=latestBad.length?latestBad.map(p=>{const d=Math.round(p.cents),comment=Math.abs(d)>150?'Сильное расхождение':Math.abs(d)>90?'Заметно выше/ниже оригинала':'Небольшая неточность интонации';return `<tr><td>${p.time.toFixed(1)} c</td><td>${safeText(midiName(p.ref))}</td><td>${safeText(midiName(p.stu))}</td><td class="pill-warn">${d>0?'+':''}${d} cents</td><td>${comment}</td></tr>`}).join(''):'<tr><td colspan="5">На сопоставленных фрагментах значительных отклонений не найдено.</td></tr>';
+  document.getElementById('compareRows').innerHTML=rows;document.getElementById('compareResults').style.display='block';
+  document.getElementById('attemptRows').innerHTML=attemptResults.map((r,i)=>{const delta=i? r.score-attemptResults[i-1].score:null;return `<tr><td>${safeText(r.label)}</td><td>${r.score}%</td><td>${r.avg} cents</td><td>${r.errors}</td><td>${delta===null?'—':(delta>0?'+':'')+delta+' п.п.'}</td></tr>`}).join('');document.getElementById('attemptHistory').style.display='block';
+  status.textContent=`Готово. Сравнено попыток: ${attemptResults.length}. Последний дубль: ${best.score}% совпадения по высоте.`;
+ }catch(e){status.textContent='Не удалось завершить сравнение: '+e.message}
+ finally{compareBtn.disabled=false;compareBtn.textContent='Сравнить все дубли с оригиналом →'}
+});
+function clearComparison(){if(mediaRecorder&&mediaRecorder.state!=='inactive')mediaRecorder.stop();clearInterval(recordTimer);studentStream?.getTracks().forEach(t=>t.stop());studentStream=null;refInput.value='';stuInput.value='';studentRecordingFile=null;studentTakes=[];attemptResults=[];activeTakeIndex=-1;renderTakes();studentPlayback.pause();studentPlayback.removeAttribute('src');studentPlayback.style.display='none';if(studentPlaybackUrl)URL.revokeObjectURL(studentPlaybackUrl);studentPlaybackUrl=null;recordStatus.textContent='Микрофон ещё не включён.';document.getElementById('recordDuration').textContent='';recordStart.disabled=false;recordStop.disabled=true;updateCompareReady();showMicEnvironment();document.getElementById('compareResults').style.display='none';document.getElementById('attemptHistory').style.display='none';document.getElementById('compareStatus').textContent='Загрузите оригинал и запишите исполнение ученика прямо на сайте.'}
+
+window.addEventListener('beforeunload',stopMetro);
+
+</script></body></html>

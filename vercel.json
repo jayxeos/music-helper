@@ -1,0 +1,13 @@
+{
+  "functions": {
+    "api/chat.js": { "maxDuration": 45 }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Permissions-Policy", "value": "microphone=(self)" }
+      ]
+    }
+  ]
+}

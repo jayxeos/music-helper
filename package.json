@@ -1,0 +1,7 @@
+{
+  "name": "ai-analytic",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI ANALYTIC: обучение вокалу, анализ голоса и AI-чат",
+  "engines": { "node": ">=18" }
+}
