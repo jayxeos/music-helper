@@ -85,13 +85,30 @@ module.exports = async function handler(req, res) {
   // Проверка работоспособности: откройте https://ваш-сайт/api/chat в браузере.
   if (req.method === 'GET') {
     const p = provider();
-    return res.status(200).json({
+    const info = {
       status: 'ok',
       function: 'api/chat работает',
       keyConfigured: Boolean(p),
       provider: p,
       model: p ? modelName(p) : null
-    });
+    };
+    // Тест связи с AI: откройте https://ваш-сайт/api/chat?test=1
+    if (p && /[?&]test=1/.test(req.url || '')) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 25000);
+      const started = Date.now();
+      try {
+        const r = p === 'gemini'
+          ? await askGemini('Ответь одним словом: привет', 'ru', controller.signal)
+          : await askOpenAI('Ответь одним словом: привет', 'ru', controller.signal);
+        info.test = r.error ? { ok: false, ms: Date.now() - started, error: r.error } : { ok: true, ms: Date.now() - started, reply: r.reply };
+      } catch (err) {
+        info.test = { ok: false, ms: Date.now() - started, error: err && err.name === 'AbortError' ? 'Нет ответа от AI за 25 секунд' : String(err && err.message) };
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    return res.status(200).json(info);
   }
 
   if (req.method !== 'POST') {
