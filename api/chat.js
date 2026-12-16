@@ -8,7 +8,14 @@ const SYSTEM_PROMPT = {
   kk: 'Сен — AI ANALYTIC білім беру платформасының (вокал, музыка теориясы, дирижерлеу) достық көмекшісісің. Қазақ тілінде нақты және қысқа жауап бер. Сұрақ музыкаға қатысты болмаса да көмектес. Дауыс денсаулығы мәселесінде педагогқа немесе дәрігерге жүгінуді ұсын.'
 };
 
-const GEMINI_DEFAULT_MODEL = 'gemini-flash-latest';
+const GEMINI_DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+// Запасные модели: пробуются по очереди, если основная перегружена (429/503) или не ответила.
+const GEMINI_FALLBACKS = ['gemini-3.1-flash-lite', 'gemini-3.5-flash', 'gemini-flash-lite-latest'];
+
+function geminiModels() {
+  const list = [modelName('gemini'), ...GEMINI_FALLBACKS];
+  return list.filter((m, i) => m && list.indexOf(m) === i);
+}
 const OPENAI_DEFAULT_MODEL = 'gpt-4.1-mini';
 
 function provider() {
@@ -22,8 +29,8 @@ function modelName(p) {
   return process.env.OPENAI_MODEL || OPENAI_DEFAULT_MODEL;
 }
 
-async function askGemini(message, language, signal) {
-  const model = modelName('gemini');
+async function askGemini(message, language, signal, modelOverride) {
+  const model = modelOverride || modelName('gemini');
   const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent';
   const upstream = await fetch(url, {
     method: 'POST',
@@ -38,15 +45,15 @@ async function askGemini(message, language, signal) {
   const data = await upstream.json().catch(() => ({}));
   if (!upstream.ok) {
     const detail = (data && data.error && data.error.message) || ('HTTP ' + upstream.status);
-    return { error: 'Ошибка Gemini: ' + detail + ' (модель: ' + model + ')' };
+    return { error: 'Ошибка Gemini: ' + detail + ' (модель: ' + model + ')', retryable: [429, 500, 503, 504].includes(upstream.status) };
   }
   const parts = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
   const reply = parts.map(x => x.text || '').join('').trim();
   if (!reply) {
     const why = (data.promptFeedback && data.promptFeedback.blockReason) || (data.candidates && data.candidates[0] && data.candidates[0].finishReason) || 'пустой ответ';
-    return { error: 'Gemini не вернул текст (' + why + ').' };
+    return { error: 'Gemini не вернул текст (' + why + ').', retryable: true };
   }
-  return { reply };
+  return { reply, model };
 }
 
 async function askOpenAI(message, language, signal) {
@@ -155,18 +162,39 @@ module.exports = async function handler(req, res) {
   if (!message) return res.status(400).json({ error: 'Пустое сообщение.' });
   if (message.length > 4000) return res.status(400).json({ error: 'Сообщение слишком длинное (максимум 4000 символов).' });
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 40000);
   try {
-    const result = p === 'gemini'
-      ? await askGemini(message, language, controller.signal)
-      : await askOpenAI(message, language, controller.signal);
-    if (result.error) return res.status(502).json({ error: result.error });
-    return res.status(200).json({ reply: result.reply, mode: 'live' });
+    if (p === 'gemini') {
+      const tried = [];
+      let lastError = 'Gemini не ответил.';
+      for (const model of geminiModels()) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 12000);
+        try {
+          const r = await askGemini(message, language, controller.signal, model);
+          if (r.reply) return res.status(200).json({ reply: r.reply, mode: 'live', model: r.model });
+          lastError = r.error;
+          tried.push(model);
+          if (!r.retryable) break;
+        } catch (err) {
+          tried.push(model);
+          lastError = err && err.name === 'AbortError' ? 'Модель ' + model + ' не ответила за 12 секунд.' : 'Не удалось связаться с Gemini: ' + (err && err.message);
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+      return res.status(502).json({ error: lastError + ' Пробовали: ' + tried.join(', ') + '. Попробуйте отправить ещё раз через минуту.' });
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 40000);
+    try {
+      const result = await askOpenAI(message, language, controller.signal);
+      if (result.error) return res.status(502).json({ error: result.error });
+      return res.status(200).json({ reply: result.reply, mode: 'live' });
+    } finally {
+      clearTimeout(timer);
+    }
   } catch (err) {
     const timeoutHit = err && err.name === 'AbortError';
     return res.status(504).json({ error: timeoutHit ? 'Превышено время ожидания ответа от AI.' : 'Не удалось связаться с AI: ' + (err && err.message) });
-  } finally {
-    clearTimeout(timer);
   }
 };
