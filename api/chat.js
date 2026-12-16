@@ -108,6 +108,31 @@ module.exports = async function handler(req, res) {
         clearTimeout(timer);
       }
     }
+    // Список моделей, доступных вашему ключу Gemini: https://ваш-сайт/api/chat?models=1
+    if (p === 'gemini' && /[?&]models=1/.test(req.url || '')) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+      const started = Date.now();
+      try {
+        const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', {
+          headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY },
+          signal: controller.signal
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          info.models = { ok: false, ms: Date.now() - started, error: (d && d.error && d.error.message) || ('HTTP ' + r.status) };
+        } else {
+          const names = (d.models || [])
+            .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+            .map(m => String(m.name).replace(/^models\//, ''));
+          info.models = { ok: true, ms: Date.now() - started, count: names.length, names };
+        }
+      } catch (err) {
+        info.models = { ok: false, ms: Date.now() - started, error: err && err.name === 'AbortError' ? 'Google не ответил за 15 секунд (даже на список моделей)' : String(err && err.message) };
+      } finally {
+        clearTimeout(timer);
+      }
+    }
     return res.status(200).json(info);
   }
 
